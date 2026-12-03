@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuffa Barber</title>
+<meta name="description" content="Cuffa Barber në Malishevë. Rezervoni termin online, hapur çdo ditë 08:30 – 20:00.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuffa Barber · Rezervo online">
+<meta property="og:description" content="Rezervoni termin te Cuffa Barber në Malishevë. Hapur çdo ditë 08:30 – 20:00.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: classic gentleman's barbershop, polished and calm
+IDEA: the shop's own black-and-silver price board
+PICTURE: the Cuffa Barber crown logo glowing on black, silver ornament rules
+COLOUR and TYPE: black field, silver gradient lettering, red/amber/green only for slot status; Cinzel + Barlow
+LAYOUT: logo hero, booking card, price list with dotted leaders, footer */
+:root{color-scheme:dark;--bg:#000;--paper:#101010;--paper2:#181818;--ink:#f3f3f1;--muted:#a1a1a1;--line:#2a2a2a;--silver:linear-gradient(180deg,#fff 0%,#d9dce0 45%,#8c9298 100%);--red:#ef5a60;--redbg:#3a1416;--amber:#e8b04f;--ambg:#352810;--green:#56c98f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(26px,4vw,34px)}
+h3{font-size:15px;font-weight:700;color:var(--muted);margin:22px 0 10px}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+.orn{display:flex;align-items:center;gap:12px;color:#c9ccd0;margin:18px auto}
+.orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9ccd0)}
+.orn span:last-child{background:linear-gradient(270deg,transparent,#c9ccd0)}
+.orn svg{width:56px;height:16px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px)}
+.brand{font:700 18px Cinzel,serif;letter-spacing:.06em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;border:1px solid var(--line);padding:4px;border-radius:999px}
+nav a{color:var(--muted);text-decoration:none;padding:8px 18px;border-radius:999px;font-weight:600;min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--silver);color:#000}
+.hero{text-align:center;padding:8px max(5vw,16px) 56px;background:radial-gradient(60% 55% at 50% 30%,#1c1c1c 0%,#000 70%)}
+.logo{display:block;width:min(340px,78vw);height:auto;margin:0 auto;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.hero h1{font-size:clamp(40px,8vw,72px);letter-spacing:.03em;margin-top:6px}
+.hero .orn{max-width:520px}
+.hero p{color:#c7c7c7;font-size:17px;max-width:32em;margin:0 auto 24px}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--silver);color:#000;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:999px;min-height:48px;letter-spacing:.02em;box-shadow:0 10px 30px #ffffff1a}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:22px;color:var(--muted);font-size:15px}
+.facts b{color:var(--ink)}
+main{padding:0 max(5vw,16px) 56px;display:grid;gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,36px);width:100%}
+.card-head p{margin:6px 0 0;color:var(--muted)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:20px -2px 4px;scroll-snap-type:x mandatory}
+.day{flex:1 0 76px;scroll-snap-align:start;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:14px;display:grid;place-items:center;padding:10px 4px;line-height:1.15;min-height:84px;transition:border-color .15s}
+.day b{font:700 28px "Barlow Condensed",sans-serif}
+.day span{font-size:13px;color:var(--muted);font-weight:600}
+.day small{font-size:12px;color:var(--green);font-weight:600}
+.day:hover{border-color:#777}
+.day.on{background:var(--silver);border-color:#fff;color:#000}.day.on span{color:#333}.day.on small{color:#14653d}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);display:grid;place-items:center;line-height:1.1;padding:6px;transition:transform .12s,background .12s,color .12s}
+.slot b{font:700 21px "Barlow Condensed",sans-serif;white-space:nowrap}
+.slot span{font-size:12px;font-weight:600}
+.slot.free span{color:var(--green)}
+.slot.free:hover{background:#f3f3f1;color:#000;transform:translateY(-2px)}
+.slot.free:hover span{color:#14653d}
+.slot.booked{background:var(--redbg);border-color:transparent;color:var(--red);cursor:not-allowed}
+.slot.booked b{text-decoration:line-through;text-decoration-thickness:2px}
+.slot.pending{background:var(--ambg);border-color:transparent;color:var(--amber);cursor:not-allowed}
+.slot.past{opacity:.3;cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--muted);margin:18px 0 0}
+.prices{text-align:center}
+.menu{list-style:none;margin:8px auto 0;padding:0;max-width:720px;text-align:left}
+.menu li{display:flex;align-items:baseline;gap:10px;padding:12px 0;font-size:17px}
+.menu .n{font-weight:600;letter-spacing:.02em}
+.menu .dots{flex:1;border-bottom:2px dotted #555;transform:translateY(-4px);min-width:20px}
+.menu .p{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:26px 16px;font-size:15px}
+footer b{font-family:Cinzel,serif;color:var(--ink)}
+.modal{position:fixed;inset:0;background:#000c;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.sheet{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:20px;width:min(480px,100%);box-shadow:0 30px 80px #000;max-height:calc(100vh - 32px);overflow-y:auto}
+.sheet-top{padding:22px 24px 6px;border-bottom:1px solid var(--line)}
+.sheet-top span{color:var(--muted);font-size:14px;font-weight:600}
+.sheet-top h2{font-size:24px;margin:6px 0 14px}
+.sheet-body{padding:4px 24px 24px}
+label,.lab{display:block;font-weight:600;margin:16px 0 6px;font-size:15px}
+input[type=text],input[type=tel],input[type=password]{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#000;color:var(--ink)}
+input:focus{border-color:#888}
+.svc{display:grid;gap:6px}
+.svc label{margin:0;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer;font-weight:600}
+.svc label em{margin-left:auto;font-style:normal;color:var(--muted);white-space:nowrap;font-weight:600}
+.svc input{accent-color:#e6e6e6;width:18px;height:18px;margin:0;flex:none}
+.svc label:has(input:checked){border-color:#bbb;background:#1d1d1d}
+.svc label:has(input:checked) em{color:var(--ink)}
+.total{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;font-size:17px}
+.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-weight:700}
+.btn.main{background:var(--silver);border-color:#fff;color:#000;flex:1}
+.btn.ok{background:var(--green);border-color:transparent;color:#00140a}
+.btn.no{background:transparent;border-color:var(--red);color:var(--red)}
+.btn.wa{background:#25d366;border-color:transparent;color:#04210f;text-decoration:none;display:inline-flex;align-items:center}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}
+.done{text-align:center;padding:32px 24px}
+.done svg{width:72px;height:72px}
+.done h2{margin:12px 0 8px}
+.done p{color:var(--muted);margin:0 0 6px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.stat{border-radius:16px;padding:16px 18px;background:var(--paper2)}
+.stat b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
+.stat span{color:var(--muted);font-size:14px;font-weight:600}
+.stat.p b{color:var(--amber)}.stat.a b{color:var(--green)}
+.tabs{display:flex;gap:4px;background:var(--paper2);padding:4px;border-radius:999px;width:max-content;max-width:100%;margin-bottom:14px}
+.tabs button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:8px 18px;border-radius:999px;min-height:40px}
+.tabs button.on{background:var(--silver);color:#000}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.item .when b{font:700 26px/1 "Barlow Condensed",sans-serif;display:block}
+.item .when span,.item .who span{font-size:14px;color:var(--muted)}
+.item .who b{display:block;font-size:17px}
+.item .acts{display:flex;gap:8px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.login{max-width:380px;margin:0 auto;padding:12px 0}
+.login p{color:var(--muted);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#f3f3f1;color:#000;padding:12px 20px;border-radius:999px;font-weight:600;z-index:20;box-shadow:0 10px 30px #000}
+.toast[hidden]{display:none}
+@media(max-width:600px){.brand{font-size:15px}nav a{padding:8px 13px}.item{grid-template-columns:1fr;gap:8px}.item .acts .btn{flex:1}.menu li{font-size:15px}.facts{font-size:14px}}
+.stage{position:relative;width:min(340px,78vw);margin:0 auto;animation:float 6s ease-in-out infinite}
+.logo-wrap .logo{width:100%;animation:glow 5s ease-in-out 1s infinite}
+.spark{position:absolute;color:#fff;width:var(--s);height:var(--s);opacity:0;animation:twinkle 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffffffaa)}
+.hero .wrap>h1{font-size:clamp(50px,10vw,92px);letter-spacing:.02em;margin:14px 0 0;background:none;color:var(--ink);animation:none;line-height:1.1}
+.title{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .32em}
+.word{display:inline-flex;white-space:nowrap}
+.ltr{display:inline-block;background:linear-gradient(180deg,#fff 0%,#f1f2f4 28%,#9aa0a7 48%,#5e646b 52%,#d9dce0 66%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2b2e32) drop-shadow(0 10px 22px #ffffff26);transform-origin:50% 100%;animation:drop .9s cubic-bezier(.3,1.5,.5,1) backwards,jump 5s ease-in-out infinite;animation-delay:calc(.35s + var(--i) * 65ms),calc(2.4s + var(--i) * 75ms)}
+.hero>.wrap>*{animation:rise .9s backwards}
+.hero .stage{animation:rise .9s backwards,float 6s ease-in-out 1s infinite}
+.hero .orn{animation-delay:.4s}.hero p{animation-delay:.5s}.hero .cta{animation-delay:.6s}.hero .facts{animation-delay:.7s}
+.orn span{animation:grow 1.2s .6s cubic-bezier(.2,.7,.2,1) backwards;transform-origin:right}
+.orn span:last-child{transform-origin:left}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#ffffffb0,transparent);transform:translateX(-150%) skewX(-20deg);animation:sweep 4s ease-in-out 2s infinite}
+#slots.anim .slot{animation:pop .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 25ms)}
+.day.on{box-shadow:0 0 0 4px #ffffff14,0 8px 24px -8px #ffffff40}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.state::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:ping 2s ease-out infinite}
+.state.open{color:var(--green)}.state.closed{color:var(--red)}
+.next{display:block;margin:16px auto 0;background:transparent;border:1px solid #ffffff40;color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;font-size:15px;animation:rise .9s .65s backwards}
+.next:hover{border-color:#fff;background:#ffffff10}
+.next b{color:var(--green)}
+.contact{text-align:center}
+.contact-grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;max-width:760px;margin:8px auto 0;text-align:left}
+.pin-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.pin-art svg{width:46%;filter:drop-shadow(0 10px 18px #ffffff30);animation:bob 3s ease-in-out infinite;position:relative}
+.pin-art i{position:absolute;left:50%;top:72%;width:70%;aspect-ratio:3/1;border:1px solid #ffffff55;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;animation:ripple 3s ease-out infinite}
+.pin-art i:nth-child(2){animation-delay:1.5s}
+.line{display:flex;gap:14px;align-items:flex-start;padding:10px 0}
+.line+.line{border-top:1px solid var(--line)}
+.ic{width:24px;height:24px;flex:none;color:#d9dce0;margin-top:2px}
+.line b{display:block;font-size:17px}
+.line span{color:var(--muted);font-size:14px}
+.contact .actions{display:grid;gap:10px;margin-top:18px}
+.contact .actions .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;flex:none}
+.sticky-cta{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:none;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--silver);color:#000;font-weight:700;text-decoration:none;box-shadow:0 12px 30px #000c,0 0 0 1px #ffffff30}
+@keyframes ping{0%{box-shadow:0 0 0 0 currentColor}70%,100%{box-shadow:0 0 0 9px transparent}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ripple{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+@media(max-width:600px){.tabs{width:100%}.tabs button{flex:1;padding:8px 6px}.off-form .off-row{grid-template-columns:1fr}}
+.toast{border-radius:16px;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.35}
+@media(max-width:700px){.sticky-cta.show{display:flex}footer{padding-bottom:96px}.contact-grid{grid-template-columns:1fr;gap:8px}.pin-art{width:150px;margin:0 auto}}
+[hidden]{display:none!important}
+input[type=date],input[type=time]{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#000;color:var(--ink);margin-top:6px}
+.slot.off{background:repeating-linear-gradient(135deg,#171717 0 7px,#0f0f0f 7px 14px);border-color:transparent;color:#6f6f6f;cursor:not-allowed}
+.off-form{padding:18px;border:1px solid var(--line);border-radius:16px;margin-bottom:14px;background:var(--paper2)}
+.off-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:10px}
+.off-form label{margin:0}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#e6e6e6;margin:0}
+.off-form .btn.main{width:100%}
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::before{content:"";position:absolute;left:50%;top:-12%;width:170%;height:140%;transform:translateX(-50%);transform-origin:50% 0;background:conic-gradient(from 180deg at 50% 0%,transparent 0deg 148deg,#ffffff10 160deg,transparent 172deg 188deg,#ffffff10 200deg,transparent 212deg);animation:beams 9s ease-in-out infinite alternate;pointer-events:none}
+.marquee{overflow:hidden;border-block:1px solid #ffffff22;background:linear-gradient(90deg,#000,#151515 50%,#000);padding:14px 0;margin-bottom:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;align-items:center;width:max-content;animation:marq 38s linear infinite}
+.track span{font:700 17px Cinzel,Georgia,serif;letter-spacing:.14em;padding:0 18px;white-space:nowrap;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.track .st{color:#d9dce0;background:none;-webkit-text-fill-color:#d9dce0;font-size:14px;padding:0}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+#bookView{border:1.5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,conic-gradient(from var(--a),#ffffff14 0deg,#fff 40deg,#ffffff14 90deg,#ffffff14 180deg,#fff 220deg,#ffffff14 270deg) border-box;animation:orbit 8s linear infinite}
+.slot.free:hover{box-shadow:0 0 0 1px #fff,0 10px 28px -6px #ffffff66}
+.menu li{padding:12px 10px;border-radius:10px;transition:background .2s}
+.menu li:hover{background:#ffffff0b}
+.menu li:hover .p{text-shadow:0 0 14px #ffffffaa}
+@keyframes beams{from{transform:translateX(-50%) rotate(-9deg)}to{transform:translateX(-50%) rotate(9deg)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes orbit{to{--a:360deg}}
+.mi{width:24px;height:24px;flex:none;fill:none;stroke:#d9dce0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #ffffff30)}
+.menu li{gap:14px;align-items:center}
+.menu .dots{transform:none}
+.card.prices .menu{margin-bottom:22px}
+.menu li:hover .mi{stroke:#fff;filter:drop-shadow(0 0 8px #ffffffaa)}
+.svc label .mi{width:20px;height:20px}
+.card.prices,.card.contact{position:relative}
+.card.prices::before,.card.prices::after,.card.contact::before,.card.contact::after{content:"";position:absolute;width:clamp(46px,9vw,80px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23cfd3d8' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M4 76V30C4 14 14 4 30 4h46'/%3E%3Cpath d='M12 76V36c0-13 11-24 24-24h40' opacity='.45'/%3E%3Cpath d='M30 4c-9 6-8 17 0 18s10-8 4-12'/%3E%3Cpath d='M4 30c6-9 17-8 18 0s-8 10-12 4'/%3E%3Ccircle cx='21' cy='21' r='2.4' fill='%23cfd3d8'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.75;pointer-events:none}
+.card.prices::before,.card.contact::before{top:12px;left:12px}
+.card.prices::after,.card.contact::after{bottom:12px;right:12px;transform:rotate(180deg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+.step{position:relative;display:grid;align-content:start;justify-items:center;text-align:center;gap:6px;padding:22px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#141414,#0b0b0b)}
+.step b{font:700 19px Cinzel,Georgia,serif;letter-spacing:.02em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step>span:last-child{color:var(--muted);font-size:15px;max-width:22em}
+.si{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;border:1.5px solid #d9dce0;box-shadow:0 0 0 6px #ffffff08;animation:halo 4.5s ease-in-out infinite}
+.step:nth-child(2) .si{animation-delay:1.5s}.step:nth-child(3) .si{animation-delay:3s}
+.si svg{width:28px;height:28px;fill:none;stroke:#eef0f2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step+.step::before{content:"";position:absolute;left:-13px;top:50px;width:10px;height:10px;border-top:1.5px solid #8c9298;border-right:1.5px solid #8c9298;transform:rotate(45deg)}
+.done{position:relative;overflow:hidden}
+.done .ck{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .15s ease-out forwards}
+.done svg{animation:popin .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.burst{position:absolute;left:50%;top:68px;width:10px;height:10px;margin:-5px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:burst .9s ease-out forwards;pointer-events:none}
+.slot.skel{background:linear-gradient(90deg,#141414 0%,#262626 50%,#141414 100%);background-size:200% 100%;border-color:transparent;animation:shimmer 1.2s linear infinite}
+@keyframes halo{0%,70%,100%{box-shadow:0 0 0 6px #ffffff08}35%{box-shadow:0 0 0 6px #ffffff14,0 0 26px #ffffff40}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes popin{from{transform:scale(.4);opacity:0}}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(180deg);opacity:0}}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(max-width:700px){.card.prices::before,.card.prices::after,.card.contact::before,.card.contact::after{width:34px;opacity:.6}.steps{grid-template-columns:1fr;gap:12px}.step{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:14px;padding:16px}.step .si{grid-row:span 2;width:52px;height:52px;margin:0}.step+.step::before{display:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sweep{0%{transform:translateX(-130%) skewX(-20deg)}50%,100%{transform:translateX(330%) skewX(-20deg)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-10deg)}}
+@keyframes jump{0%,24%,100%{transform:none}7%{transform:translateY(-.34em) scale(1.06)}14%{transform:translateY(0) scale(1.08,.9)}19%{transform:translateY(-.06em) scale(.98,1.03)}}
+@keyframes glow{0%,100%{filter:brightness(1) drop-shadow(0 0 0 #fff0)}50%{filter:brightness(1.22) drop-shadow(0 0 22px #ffffff38)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">CUFFA BARBER</div>
+  <nav><a href="#book" id="navBook">Rezervo</a><a href="#admin" id="navAdmin">Admin</a></nav>
+</div>
+
+<header class="hero" id="hero">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+  <div class="stage"><div class="logo-wrap"><img class="logo" src="logo.jpg" alt="Logo e Cuffa Barber me kurorë, brisk dhe gërshërë" width="500" height="440"></div><svg class="spark" style="left:-4%;top:18%;--s:16px;animation-delay:0s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/></svg><svg class="spark" style="right:-2%;top:10%;--s:20px;animation-delay:1.1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/></svg><svg class="spark" style="right:-6%;top:58%;--s:12px;animation-delay:2.0s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/></svg><svg class="spark" style="left:2%;top:72%;--s:14px;animation-delay:0.6s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/></svg><svg class="spark" style="left:60%;top:-4%;--s:10px;animation-delay:1.6s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/></svg></div>
+  <h1 aria-label="CUFFA BARBER"><span aria-hidden="true" class="title"><span class="word"><span class="ltr" style="--i:0">C</span><span class="ltr" style="--i:1">U</span><span class="ltr" style="--i:2">F</span><span class="ltr" style="--i:3">F</span><span class="ltr" style="--i:4">A</span></span><span class="word"><span class="ltr" style="--i:5">B</span><span class="ltr" style="--i:6">A</span><span class="ltr" style="--i:7">R</span><span class="ltr" style="--i:8">B</span><span class="ltr" style="--i:9">E</span><span class="ltr" style="--i:10">R</span></span></span></h1>
+  <div class="orn"><span></span><svg viewBox="0 0 56 16" aria-hidden="true"><path d="M28 1l6 7-6 7-6-7z" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="44" cy="8" r="2" fill="currentColor"/></svg><span></span></div>
+  <p>Zgjidhni një orar të lirë dhe dërgoni kërkesën. Berberi e konfirmon dhe termini është juaji.</p>
+  <a class="cta" href="#book" id="ctaBook">Rezervo termin</a>
+  <button class="next" id="nextFree" type="button" hidden></button>
+  <div class="facts"><span id="openState" class="state open">Hapur tani</span><span>Çdo ditë 08:30 – 20:00</span><span>Termine 35-minutëshe</span></div>
+  </div>
+</header>
+<div class="marquee" id="marquee" aria-hidden="true"><div class="track"><span>QETHJA</span><span class="st">✦</span><span>RREGULLIMI I MJEKRRËS</span><span class="st">✦</span><span>VETULLAT</span><span class="st">✦</span><span>NGJYROSJA E FLOKËVE</span><span class="st">✦</span><span>TRETMANI ME AVULL</span><span class="st">✦</span><span>DEPILIMI I FYTYRËS</span><span class="st">✦</span><span>PASTRIMI I FLOKËVE</span><span class="st">✦</span><span>QETHJA</span><span class="st">✦</span><span>RREGULLIMI I MJEKRRËS</span><span class="st">✦</span><span>VETULLAT</span><span class="st">✦</span><span>NGJYROSJA E FLOKËVE</span><span class="st">✦</span><span>TRETMANI ME AVULL</span><span class="st">✦</span><span>DEPILIMI I FYTYRËS</span><span class="st">✦</span><span>PASTRIMI I FLOKËVE</span><span class="st">✦</span></div></div>
+
+<main>
+  <section class="wrap steps" id="stepsView">
+    <div class="step"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3l2 1"/></svg></span><b>Zgjidhni orarin</b><span>Ditët dhe oraret e lira shihen menjëherë.</span></div><div class="step"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7zM10 13l11-10"/></svg></span><b>Dërgoni kërkesën</b><span>Shkruani emrin, numrin dhe shërbimet.</span></div><div class="step"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0-7.8-4.5L3 21l4.6-1.2A9 9 0 0 0 12 21zM8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Merrni konfirmimin</b><span>Berberi ju shkruan në WhatsApp kur e aprovon.</span></div>
+  </section>
+
+  <section class="wrap card" id="bookView">
+    <div class="card-head">
+      <h2 id="dayTitle">Zgjidhni orarin</h2>
+      <p>Klikoni një orar të lirë për ta rezervuar.</p>
+    </div>
+    <div class="days" id="days"></div>
+    <div id="slots"></div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>I lirë</span>
+      <span><i style="background:var(--amber)"></i>Në pritje të aprovimit</span>
+      <span><i style="background:var(--red)"></i>I zënë</span>
+      <span><i style="background:#555"></i>Pushim</span>
+    </div>
+  </section>
+
+  <section class="wrap card prices" id="pricesView">
+    <h2>Çmimorja</h2>
+    <div class="orn" style="max-width:420px"><span></span><svg viewBox="0 0 56 16" aria-hidden="true"><path d="M28 1l6 7-6 7-6-7z" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="44" cy="8" r="2" fill="currentColor"/></svg><span></span></div>
+    <ul class="menu" id="menu"></ul>
+  </section>
+
+  <section class="wrap card contact" id="contactView">
+    <h2>Na gjeni</h2>
+    <div class="orn" style="max-width:420px"><span></span><svg viewBox="0 0 56 16" aria-hidden="true"><path d="M28 1l6 7-6 7-6-7z" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="44" cy="8" r="2" fill="currentColor"/></svg><span></span></div>
+    <div class="contact-grid">
+      <div class="pin-art" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="url(#silverPin)" stroke="#000" stroke-width=".6"/><defs><linearGradient id="silverPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c5c9ce"/><stop offset="1" stop-color="#7d838a"/></linearGradient></defs></svg></div>
+      <div class="info">
+        <div class="line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Rruga Skënderbeu 90, Malishevë</b><span>Afër Minolli Sh.p.k.</span></div></div>
+        <div class="line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>045 588 920</b><span>Telefon dhe WhatsApp</span></div></div>
+        <div class="line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Çdo ditë, 08:30 – 20:00</b><span>E hënë – E diel</span></div></div>
+        <div class="actions">
+          <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=Rruga%20Sk%C3%ABnderbeu%2090%2C%20Malishev%C3%AB%2C%20Kosov%C3%AB" target="_blank" rel="noopener">Hap në Google Maps</a>
+          <a class="btn wa" href="https://wa.me/38345588920?text=P%C3%ABrsh%C3%ABndetje%2C%20dua%20t%C3%AB%20rezervoj%20nj%C3%AB%20termin." target="_blank" rel="noopener">Shkruaj në WhatsApp</a>
+          <a class="btn" href="tel:+38345588920">Telefono 045 588 920</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap card" id="adminView" hidden>
+    <form class="login" id="login">
+      <h2>Hyrja e berberit</h2>
+      <p>Menaxhoni kërkesat për rezervim.</p>
+      <label for="pass">Fjalëkalimi</label>
+      <input id="pass" type="password" autocomplete="current-password">
+      <div class="err" id="loginErr"></div>
+      <div class="row"><button class="btn main" type="submit">Hyr</button></div>
+    </form>
+    <div id="panel" hidden>
+      <div class="admin-head"><h2>Terminet</h2><div class="row" style="margin:0"><button class="btn" id="logout">Dil</button></div></div>
+      <div class="stats">
+        <div class="stat p"><b id="nPending">0</b><span>Presin përgjigjen tuaj</span></div>
+        <div class="stat a"><b id="nApproved">0</b><span>Të aprovuara</span></div>
+      </div>
+      <div class="tabs">
+        <button data-tab="pending" id="tabPending">Kërkesat</button>
+        <button data-tab="approved" id="tabApproved">Të aprovuara</button>
+        <button data-tab="off" id="tabOff">Pushimet</button>
+      </div>
+      <div class="list" id="list"></div>
+      <div id="offPanel" hidden>
+        <form class="off-form" id="offForm">
+          <div class="off-row">
+            <label>Data<input type="date" id="offDate"></label>
+            <label class="chk"><input type="checkbox" id="offAll" checked>Gjithë ditën</label>
+          </div>
+          <div class="off-row" id="offTimes" hidden>
+            <label>Nga ora<input type="time" id="offFrom" value="12:00"></label>
+            <label>Deri në orën<input type="time" id="offTo" value="14:00"></label>
+          </div>
+          <div class="err" id="offErr"></div>
+          <button class="btn main" type="submit">Shto pushimin</button>
+        </form>
+        <div class="list" id="offList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><b>CUFFA BARBER</b> · Rruga Skënderbeu 90, Malishevë · 045 588 920 · Çdo ditë 08:30 – 20:00</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <form id="form">
+      <div class="sheet-top"><span>Kërkesë për termin</span><h2 id="formWhen"></h2></div>
+      <div class="sheet-body">
+        <label for="fName">Emri juaj</label>
+        <input id="fName" type="text" autocomplete="name">
+        <label for="fPhone">Numri i telefonit</label>
+        <input id="fPhone" type="tel" autocomplete="tel" placeholder="+383 44 123 456">
+        <span class="lab">Shërbimet</span>
+        <div class="svc" id="fService"></div>
+        <div class="total"><span>Totali</span><span id="fTotal">0 €</span></div>
+        <div class="err" id="formErr"></div>
+        <div class="row"><button type="button" class="btn" id="cancel">Anulo</button><button type="submit" class="btn main">Dërgo kërkesën</button></div>
+      </div>
+    </form>
+    <div class="done" id="done" hidden>
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--ambg)"/><path class="ck" d="M22 37l9 9 19-20" fill="none" stroke="var(--amber)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Kërkesa u dërgua</h2>
+      <p id="doneWhen"></p>
+      <p>Berberi do ta aprovojë së shpejti. Deri atëherë orari mbahet për ju.</p>
+      <div class="row"><button type="button" class="btn main" id="doneBtn">Në rregull</button></div>
+    </div>
+  </div>
+</div>
+<a class="sticky-cta" id="stickyCta" href="#book">Rezervo termin</a>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+  const io = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  if (io) document.querySelectorAll('.card').forEach(c => { c.classList.add('reveal'); io.observe(c); });
+  const cv = document.getElementById('dust');
+  if (cv && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'ResizeObserver' in window) {
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, parts = [];
+    const size = () => {
+      const r = window.devicePixelRatio || 1;
+      W = cv.clientWidth;
+      H = cv.clientHeight;
+      cv.width = W * r;
+      cv.height = H * r;
+      ctx.setTransform(r, 0, 0, r, 0, 0);
+      parts = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.3, v: Math.random() * 0.35 + 0.1, p: Math.random() * 6.28 }));
+    };
+    const tick = () => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#e8eaee';
+      for (const q of parts) {
+        q.y -= q.v;
+        q.p += 0.02;
+        q.x += Math.sin(q.p) * 0.2;
+        if (q.y < -5) { q.y = H + 5; q.x = Math.random() * W; }
+        ctx.globalAlpha = 0.2 + 0.6 * (Math.sin(q.p * 2) + 1) / 2;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, q.r, 0, 6.283);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    new ResizeObserver(size).observe(cv);
+    requestAnimationFrame(tick);
+  }
+  const sticky = document.getElementById('stickyCta');
+  if ('IntersectionObserver' in window) {
+    const seen = new Map();
+    const upd = () => sticky.classList.toggle('show', location.hash !== '#admin' && ![...seen.values()].some(Boolean));
+    const so = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); upd(); });
+    ['hero', 'bookView'].forEach(id => so.observe(document.getElementById(id)));
+    addEventListener('hashchange', upd);
+  }
+  sticky.addEventListener('click', () => setTimeout(() => document.getElementById('bookView').scrollIntoView({ behavior: 'smooth' }), 0));
+}
+</script>
+
+<script type="module">
+import { SERVICES, OPEN, CLOSE, DAYS_AHEAD, pad, times, nice, totalOf, normalizePhone, isBlocked } from './services.js';
+
+const GROUPS = [['Mëngjes', '00:00', '12:00'], ['Pasdite', '12:00', '17:00'], ['Mbrëmje', '17:00', '24:00']];
+const WEEKDAYS_SHORT = ['Die', 'Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht'];
+const $ = s => document.querySelector(s);
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let taken = [], bookings = [], blocks = [], loaded = false;
+const bookingsList = () => bookings;
+let dayIdx = 0, selTime = null, adminPass = null, tab = 'pending';
+
+function days() {
+  const out = [], d = new Date();
+  d.setHours(0, 0, 0, 0);
+  while (out.length < DAYS_AHEAD) {
+    out.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+
+async function api(path, options = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(adminPass ? { 'x-admin-password': adminPass } : {}) };
+  const res = await fetch(path, { ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  return { status: res.status, data };
+}
+
+const statusOf = (date, time) => taken.find(x => x.date === date && x.time === time)?.status || null;
+const chosen = () => [...document.querySelectorAll('input[name=svc]:checked')].map(i => Number(i.value));
+
+function slotState(date, t) {
+  const s = statusOf(date, t);
+  if (s === 'off') return 'off';
+  if (s === 'approved') return 'booked';
+  if (s === 'pending') return 'pending';
+  const now = new Date();
+  if (date === ymd(now) && t <= `${pad(now.getHours())}:${pad(now.getMinutes())}`) return 'past';
+  return 'free';
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => { t.hidden = true; }, 3000);
+}
+const networkError = () => toast('Gabim në lidhje. Provoni përsëri.');
+
+const waLink = a => `https://wa.me/${a.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+  `Përshëndetje ${a.name}! Termini juaj te Cuffa Barber, ${nice(a.date).toLowerCase()}, nga ora ${a.time}, është aprovuar. Ju presim!`
+)}`;
+
+function renderDays() {
+  $('#days').innerHTML = days().map((d, i) => {
+    const date = ymd(d);
+    const free = times().filter(t => slotState(date, t) === 'free').length;
+    const label = i === 0 ? 'Sot' : WEEKDAYS_SHORT[d.getDay()];
+    return `<button class="day${i === dayIdx ? ' on' : ''}" data-i="${i}" aria-pressed="${i === dayIdx}">
+      <span>${label}</span><b>${d.getDate()}</b><small>${!loaded ? '&nbsp;' : free ? `${free} të lira` : times().every(t => slotState(date, t) === 'off') ? 'Pushim' : 'Plot'}</small></button>`;
+  }).join('');
+}
+
+function renderSlots(animate = false) {
+  $('#slots').classList.toggle('anim', animate);
+  const date = ymd(days()[dayIdx]);
+  const labels = { booked: 'I zënë', pending: 'Në pritje', past: 'Ka kaluar', free: 'I lirë', off: 'Pushim' };
+  $('#dayTitle').textContent = nice(date);
+  if (!loaded) {
+    $('#slots').innerHTML = `<h3>&nbsp;</h3><div class="slots">${times().map(() => '<span class="slot skel"></span>').join('')}</div>`;
+    return;
+  }
+  $('#slots').innerHTML = GROUPS.map(([name, from, to]) => {
+    const ts = times().filter(t => t >= from && t < to);
+    if (!ts.length) return '';
+    return `<h3>${name}</h3><div class="slots">${ts.map((t, k) => {
+      const cls = slotState(date, t);
+      return `<button class="slot ${cls}" style="--i:${k}" data-t="${t}" ${cls === 'free' ? '' : 'disabled'} aria-label="${t} ${labels[cls]}"><b>${t}</b><span>${labels[cls]}</span></button>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+function nextFree() {
+  const ds = days();
+  for (let i = 0; i < ds.length; i++) {
+    const date = ymd(ds[i]);
+    const time = times().find(t => slotState(date, t) === 'free');
+    if (time) return { i, time, label: i === 0 ? 'sot' : i === 1 ? 'nesër' : nice(date).split(',')[0].toLowerCase() };
+  }
+  return null;
+}
+
+function renderStatus() {
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const today = ymd(now);
+  const open = mins >= OPEN && mins < CLOSE && !times().every(t => slotState(today, t) === 'off');
+  $('#openState').className = `state ${open ? 'open' : 'closed'}`;
+  $('#openState').textContent = open ? 'Hapur tani' : 'Mbyllur tani';
+  const next = nextFree();
+  $('#nextFree').hidden = !next;
+  if (next) $('#nextFree').innerHTML = `Termini i ardhshëm i lirë: <b>${next.label}, ${next.time}</b>`;
+}
+
+async function addBlock(date, from, to) {
+  try {
+    const { status } = await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'block', date, from, to }) });
+    return status === 201 && (await loadAdmin());
+  } catch (e) {
+    return false;
+  }
+}
+
+async function removeBlock(id) {
+  try {
+    const { status } = await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'unblock', id }) });
+    return status === 200 && (await loadAdmin());
+  } catch (e) {
+    return false;
+  }
+}
+
+function renderOff() {
+  const upcoming = blocks.filter(b => b.date >= ymd(new Date()));
+  $('#offList').innerHTML = upcoming.length ? upcoming.map(b => `<div class="item">
+      <div class="when"><b>${b.from === '00:00' && b.to === '24:00' ? 'Gjithë ditën' : `${esc(b.from)} – ${esc(b.to)}`}</b><span>${esc(nice(b.date))}</span></div>
+      <div class="who"><span>Nuk pranohen termine</span></div>
+      <div class="acts"><button class="btn no" data-unblock="${esc(b.id)}">Fshi</button></div>
+    </div>`).join('')
+    : '<div class="empty">Nuk ka pushime të planifikuara.</div>';
+}
+
+function burst() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const host = $('#done');
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('i');
+    const a = (i / 16) * Math.PI * 2;
+    const d = 70 + Math.random() * 60;
+    s.className = 'burst';
+    s.style.setProperty('--dx', `${Math.cos(a) * d}px`);
+    s.style.setProperty('--dy', `${Math.sin(a) * d}px`);
+    host.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+
+function renderAdmin() {
+  $('#login').hidden = Boolean(adminPass);
+  $('#panel').hidden = !adminPass;
+  if (!adminPass) return;
+  $('#nPending').textContent = bookings.filter(a => a.status === 'pending').length;
+  $('#nApproved').textContent = bookings.filter(a => a.status === 'approved').length;
+  $('#tabPending').classList.toggle('on', tab === 'pending');
+  $('#tabApproved').classList.toggle('on', tab === 'approved');
+  $('#tabOff').classList.toggle('on', tab === 'off');
+  $('#list').hidden = tab === 'off';
+  $('#offPanel').hidden = tab !== 'off';
+  if (tab === 'off') return renderOff();
+  const list = bookings.filter(a => a.status === tab).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  $('#list').innerHTML = list.length ? list.map(a => `<div class="item">
+      <div class="when"><b>${esc(a.time)}</b><span>${esc(nice(a.date))}</span></div>
+      <div class="who"><b>${esc(a.name)}</b><span>${esc(a.phone)} · ${esc(a.service)} · ${esc(a.total)}</span></div>
+      <div class="acts">${tab === 'pending'
+        ? `<button class="btn ok" data-act="approved" data-id="${esc(a.id)}">Aprovo</button><button class="btn no" data-act="declined" data-id="${esc(a.id)}">Refuzo</button>`
+        : `<a class="btn wa" href="${esc(waLink(a))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn no" data-act="declined" data-id="${esc(a.id)}">Anulo</button>`}</div>
+    </div>`).join('')
+    : `<div class="empty">${tab === 'pending' ? 'Asnjë kërkesë e re.' : 'Ende nuk ka termine të aprovuara.'}</div>`;
+}
+
+async function loadSlots() {
+  try {
+    const { status, data } = await api('/api/slots');
+    if (status !== 200) return networkError();
+    taken = data;
+    loaded = true;
+    renderStatus();
+    if (location.hash !== '#admin') { renderDays(); renderSlots(); }
+  } catch (e) {
+    networkError();
+  }
+}
+
+async function loadAdmin() {
+  try {
+    const { status, data } = await api('/api/admin');
+    if (status === 401) { adminPass = null; renderAdmin(); return false; }
+    if (status !== 200) { networkError(); return false; }
+    bookings = data.bookings;
+    blocks = data.blocks;
+    renderAdmin();
+    return true;
+  } catch (e) {
+    networkError();
+    return false;
+  }
+}
+
+function render() {
+  const admin = location.hash === '#admin';
+  $('#hero').hidden = admin;
+  $('#marquee').hidden = admin;
+  $('#bookView').hidden = admin;
+  $('#pricesView').hidden = admin;
+  $('#stepsView').hidden = admin;
+  $('#contactView').hidden = admin;
+  $('#adminView').hidden = !admin;
+  $('#navBook').classList.toggle('on', !admin);
+  $('#navAdmin').classList.toggle('on', admin);
+  if (admin) { renderAdmin(); if (adminPass) loadAdmin(); }
+  else { renderDays(); renderSlots(true); loadSlots(); }
+}
+
+function updateTotal() { $('#fTotal').textContent = totalOf(chosen().map(i => SERVICES[i])); }
+
+function openForm(time) {
+  selTime = time;
+  $('#formWhen').textContent = `${nice(ymd(days()[dayIdx]))}, ${time}`;
+  $('#formErr').textContent = '';
+  $('#form').hidden = false;
+  $('#done').hidden = true;
+  $('#modal').hidden = false;
+  updateTotal();
+  $('#fName').focus();
+}
+function closeForm() { $('#modal').hidden = true; selTime = null; }
+
+const ICONS = ['M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 7.6L20 18M8.6 16.4L20 6', 'M5 4v6a7 7 0 0 0 14 0V4M9 13c1.5 1 4.5 1 6 0M10 17h4', 'M3 14c4-5 10-6 18-2M7 17.5a5 3 0 0 0 10 0', 'M3 11h18a9 7 0 0 1-18 0zM14 11l5-8', 'M12 3s-5 6-5 10a5 5 0 0 0 10 0c0-4-5-10-5-10zM10 14a2 2 0 0 0 2 2', 'M12 21c4.4 0 8-4 8-9s-3.6-9-8-9-8 4-8 9 3.6 9 8 9zM9 10h.01M15 10h.01M9.5 15c1.5 1 3.5 1 5 0', 'M5 6c4-3 10-3 14 0v6a7 8 0 0 1-14 0zM8.5 10h2.5M13 10h2.5M10 15h4', 'M5 13h14v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 13h18M9 9c-1-1 1-2 0-3M12 9c-1-1 1-2 0-3M15 9c-1-1 1-2 0-3', 'M9 3h6M10 3v3M14 3v3M8 8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM8 12h8'];
+const icon = i => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg>`;
+$('#menu').innerHTML = SERVICES.map((s, i) => `<li>${icon(i)}<span class="n">${esc(s.n)}</span><span class="dots"></span><span class="p">${esc(s.l)}</span></li>`).join('');
+$('#fService').innerHTML = SERVICES.map((s, i) => `<label><input type="checkbox" name="svc" value="${i}"${i === 0 ? ' checked' : ''}>${icon(i)}${esc(s.n)}<em>${esc(s.l)}</em></label>`).join('');
+$('#fService').addEventListener('change', updateTotal);
+
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('.day');
+  if (!b) return;
+  dayIdx = Number(b.dataset.i);
+  renderDays();
+  renderSlots(true);
+});
+$('#slots').addEventListener('click', e => {
+  const b = e.target.closest('.slot.free');
+  if (b) openForm(b.dataset.t);
+});
+$('#nextFree').addEventListener('click', () => {
+  const n = nextFree();
+  if (!n) return;
+  dayIdx = n.i;
+  renderDays();
+  renderSlots(true);
+  $('#bookView').scrollIntoView({ behavior: 'smooth' });
+  openForm(n.time);
+});
+setInterval(renderStatus, 60000);
+$('#ctaBook').addEventListener('click', () => setTimeout(() => $('#bookView').scrollIntoView({ behavior: 'smooth' }), 0));
+$('#cancel').addEventListener('click', closeForm);
+$('#doneBtn').addEventListener('click', closeForm);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeForm(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeForm(); });
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('#fName').value.trim();
+  const phone = normalizePhone($('#fPhone').value);
+  const services = chosen();
+  if (name.length < 2) return void ($('#formErr').textContent = 'Ju lutem shkruani emrin.');
+  if (!phone) return void ($('#formErr').textContent = 'Shkruani një numër të Kosovës, p.sh. 044 123 456.');
+  if (!services.length) return void ($('#formErr').textContent = 'Ju lutem zgjidhni të paktën një shërbim.');
+  const date = ymd(days()[dayIdx]);
+  const time = selTime;
+  const btn = e.submitter || $('#form button[type=submit]');
+  btn.disabled = true;
+  try {
+    const { status } = await api('/api/book', { method: 'POST', body: JSON.stringify({ date, time, name, phone, services }) });
+    if (status === 409) { closeForm(); loadSlots(); return toast('Na vjen keq, ky orar sapo u zu.'); }
+    if (status !== 201) return void ($('#formErr').textContent = 'Kërkesa nuk u dërgua. Provoni përsëri.');
+    $('#doneWhen').textContent = `${nice(date)}, në orën ${time}`;
+    $('#form').hidden = true;
+    $('#done').hidden = false;
+  burst();
+    $('#form').reset();
+    loadSlots();
+  } catch (err) {
+    networkError();
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#login').addEventListener('submit', async e => {
+  e.preventDefault();
+  adminPass = $('#pass').value;
+  const ok = await loadAdmin();
+  $('#loginErr').textContent = ok || adminPass ? '' : 'Fjalëkalim i gabuar.';
+  if (ok) $('#pass').value = '';
+  else { adminPass = null; renderAdmin(); }
+});
+$('#logout').addEventListener('click', () => { adminPass = null; bookings = []; renderAdmin(); });
+$('#offDate').value = $('#offDate').min = ymd(new Date());
+$('#offAll').addEventListener('change', () => { $('#offTimes').hidden = $('#offAll').checked; });
+$('#offForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const date = $('#offDate').value;
+  const all = $('#offAll').checked;
+  const from = all ? '00:00' : $('#offFrom').value;
+  const to = all ? '24:00' : $('#offTo').value;
+  if (!date) return void ($('#offErr').textContent = 'Zgjidhni datën.');
+  if (!from || !to || from >= to) return void ($('#offErr').textContent = 'Ora e fillimit duhet të jetë para orës së mbarimit.');
+  $('#offErr').textContent = '';
+  if (!(await addBlock(date, from, to))) return networkError();
+  const clash = bookingsList().filter(b => b.status !== 'declined' && isBlocked([{ date, from, to }], b.date, b.time)).length;
+  toast(clash ? `Pushimi u shtua. Kujdes: ${clash} ${clash === 1 ? 'termin ekziston' : 'termine ekzistojnë'} në këtë kohë.` : 'Pushimi u shtua.');
+});
+$('#offList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-unblock]');
+  if (!b) return;
+  b.disabled = true;
+  if (!(await removeBlock(b.dataset.unblock))) { b.disabled = false; return networkError(); }
+  toast('Pushimi u fshi.');
+});
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; renderAdmin(); }));
+
+$('#list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const booking = bookings.find(x => x.id === b.dataset.id);
+  const approving = b.dataset.act === 'approved';
+  const wa = approving && booking ? window.open('', '_blank') : null;
+  b.disabled = true;
+  try {
+    const { status, data } = await api('/api/admin', { method: 'POST', body: JSON.stringify({ id: b.dataset.id, status: b.dataset.act }) });
+    if (status !== 200) { wa?.close(); b.disabled = false; return networkError(); }
+    if (wa) wa.location.href = waLink(booking);
+    toast(`${approving ? 'U aprovua.' : 'Orari u lirua.'}${data.sms ? ' SMS u dërgua.' : ''}`);
+    loadAdmin();
+  } catch (err) {
+    wa?.close();
+    b.disabled = false;
+    networkError();
+  }
+});
+
+window.addEventListener('hashchange', render);
+setInterval(() => { if (location.hash === '#admin') { if (adminPass) loadAdmin(); } else loadSlots(); }, 30000);
+render();
+</script>
+</body>
+</html>
