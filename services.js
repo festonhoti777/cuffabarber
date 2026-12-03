@@ -46,5 +46,6 @@ export function normalizePhone(value) {
   if (d.startsWith('00')) d = `+${d.slice(2)}`;
   else if (d.startsWith('0')) d = `+383${d.slice(1)}`;
   else if (d.startsWith('383')) d = `+${d}`;
-  return /^\+383\d{8}$/.test(d) ? d : null;
+  if (d.startsWith('+383')) return /^\+383\d{8}$/.test(d) ? d : null;
+  return /^\+[1-9]\d{7,14}$/.test(d) ? d : null;
 }
