@@ -675,6 +675,10 @@ const icon = i => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path 
 $('#menu').innerHTML = SERVICES.map((s, i) => `<li>${icon(i)}<span class="n">${esc(s.n)}</span><span class="dots"></span><span class="p">${esc(s.l)}</span></li>`).join('');
 $('#fService').innerHTML = SERVICES.map((s, i) => `<label><input type="checkbox" name="svc" value="${i}"${i === 0 ? ' checked' : ''}>${icon(i)}${esc(s.n)}<em>${esc(s.l)}</em></label>`).join('');
 $('#fService').addEventListener('change', updateTotal);
+$('#fCode').addEventListener('input', e => {
+  const code = e.target.value.replace(/\D/g, '');
+  if (e.inputType?.startsWith('insert') && [...$('#ccList').options].some(o => o.value === code)) $('#fPhone').focus();
+});
 
 $('#days').addEventListener('click', e => {
   const b = e.target.closest('.day');
