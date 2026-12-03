@@ -231,6 +231,11 @@ input[type=date],input[type=time]{display:block;width:100%;min-height:48px;paddi
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(180deg);opacity:0}}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 @media(max-width:700px){.card.prices::before,.card.prices::after,.card.contact::before,.card.contact::after{width:34px;opacity:.6}.steps{grid-template-columns:1fr;gap:12px}.step{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:14px;padding:16px}.step .si{grid-row:span 2;width:52px;height:52px;margin:0}.step+.step::before{display:none}}
+.phone-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px}
+.cc{position:relative}
+.cc span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.cc input{padding-left:28px;text-align:left}
+.hint{display:block;font-size:13px;color:var(--muted);margin-top:6px}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes sweep{0%{transform:translateX(-130%) skewX(-20deg)}50%,100%{transform:translateX(330%) skewX(-20deg)}}
@@ -358,7 +363,12 @@ input[type=date],input[type=time]{display:block;width:100%;min-height:48px;paddi
         <label for="fName">Emri juaj</label>
         <input id="fName" type="text" autocomplete="name">
         <label for="fPhone">Numri i telefonit</label>
-        <input id="fPhone" type="tel" autocomplete="tel" placeholder="+383 44 123 456">
+        <div class="phone-row">
+          <div class="cc"><span aria-hidden="true">+</span><input id="fCode" type="tel" inputmode="numeric" maxlength="4" value="383" list="ccList" autocomplete="tel-country-code" aria-label="Kodi i shtetit"></div>
+          <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="44 123 456">
+        </div>
+        <datalist id="ccList"><option value="383">Kosovë</option><option value="355">Shqipëri</option><option value="389">Maqedoni e Veriut</option><option value="39">Itali</option><option value="41">Zvicër</option><option value="49">Gjermani</option><option value="43">Austri</option><option value="33">Francë</option><option value="32">Belgjikë</option><option value="31">Holandë</option><option value="46">Suedi</option><option value="44">Britani e Madhe</option><option value="1">SHBA / Kanada</option></datalist>
+        <span class="hint">Kodi i shtetit: 383 Kosovë, 355 Shqipëri, 39 Itali, 41 Zvicër, 49 Gjermani</span>
         <span class="lab">Shërbimet</span>
         <div class="svc" id="fService"></div>
         <div class="total"><span>Totali</span><span id="fTotal">0 €</span></div>
@@ -688,13 +698,19 @@ $('#doneBtn').addEventListener('click', closeForm);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeForm(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeForm(); });
 
+const fullPhone = () => {
+  const raw = $('#fPhone').value.trim();
+  const code = $('#fCode').value.replace(/\D/g, '') || '383';
+  return /^(\+|00)/.test(raw) ? raw : `+${code}${raw.replace(/\D/g, '').replace(/^0/, '')}`;
+};
+
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('#fName').value.trim();
-  const phone = normalizePhone($('#fPhone').value);
+  const phone = normalizePhone(fullPhone());
   const services = chosen();
   if (name.length < 2) return void ($('#formErr').textContent = 'Ju lutem shkruani emrin.');
-  if (!phone) return void ($('#formErr').textContent = 'Shkruani një numër të Kosovës, p.sh. 044 123 456.');
+  if (!phone) return void ($('#formErr').textContent = 'Shkruani një numër të vlefshëm, p.sh. 383 + 44 123 456 ose 39 + 333 123 4567.');
   if (!services.length) return void ($('#formErr').textContent = 'Ju lutem zgjidhni të paktën një shërbim.');
   const date = ymd(days()[dayIdx]);
   const time = selTime;
