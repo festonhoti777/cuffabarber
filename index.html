@@ -436,7 +436,7 @@ input[type=date],input[type=time]{display:block;width:100%;min-height:48px;paddi
 </script>
 
 <script type="module">
-import { SERVICES, OPEN, CLOSE, DAYS_AHEAD, pad, times, nice, totalOf, normalizePhone, isBlocked } from './services.js';
+import { SERVICES, OPEN, CLOSE, DAYS_AHEAD, pad, times, nice, totalOf, normalizePhone, isBlocked, durationOf, lengthOf, schedule, fits } from './services.js';
 
 const GROUPS = [['Mëngjes', '00:00', '12:00'], ['Pasdite', '12:00', '17:00'], ['Mbrëmje', '17:00', '24:00']];
 const WEEKDAYS_SHORT = ['Die', 'Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht'];
@@ -470,17 +470,16 @@ async function api(path, options = {}) {
   return { status: res.status, data };
 }
 
-const statusOf = (date, time) => taken.find(x => x.date === date && x.time === time)?.status || null;
+const busyOn = date => taken.filter(x => x.date === date);
 const chosen = () => [...document.querySelectorAll('input[name=svc]:checked')].map(i => Number(i.value));
 
-function slotState(date, t) {
-  const s = statusOf(date, t);
-  if (s === 'off') return 'off';
-  if (s === 'approved') return 'booked';
-  if (s === 'pending') return 'pending';
+function dayEntries(date) {
   const now = new Date();
-  if (date === ymd(now) && t <= `${pad(now.getHours())}:${pad(now.getMinutes())}`) return 'past';
-  return 'free';
+  const past = t => date === ymd(now) && t <= `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  return schedule(busyOn(date)).map(({ time, state }) => ({
+    time,
+    state: state === 'approved' ? 'booked' : state === 'free' && past(time) ? 'past' : state
+  }));
 }
 
 function toast(msg) {
@@ -492,17 +491,23 @@ function toast(msg) {
 }
 const networkError = () => toast('Gabim në lidhje. Provoni përsëri.');
 
-const waLink = a => `https://wa.me/${a.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+const waUrl = (a, text) => `https://wa.me/${a.phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+const waLink = a => waUrl(a,
   `Përshëndetje ${a.name}! Termini juaj te Cuffa Barber, ${nice(a.date).toLowerCase()}, nga ora ${a.time}, është aprovuar. Ju presim!`
-)}`;
+);
+const waDeclineLink = a => waUrl(a, a.status === 'approved'
+  ? `Përshëndetje ${a.name}! Na vjen shumë keq, por termini juaj te Cuffa Barber, ${nice(a.date).toLowerCase()}, nga ora ${a.time}, duhet të anulohet. Ju kërkojmë ndjesë! Ju lutem zgjidhni një orar tjetër këtu: ${location.origin} – do të jemi të lumtur t'ju presim.`
+  : `Përshëndetje ${a.name}! Ju faleminderit që zgjodhët Cuffa Barber. Na vjen shumë keq, por ${nice(a.date).toLowerCase()}, nga ora ${a.time}, jemi të zënë. Ju lutem zgjidhni një orar tjetër këtu: ${location.origin} – do të jemi të lumtur t'ju presim!`
+);
 
 function renderDays() {
   $('#days').innerHTML = days().map((d, i) => {
     const date = ymd(d);
-    const free = times().filter(t => slotState(date, t) === 'free').length;
+    const entries = dayEntries(date);
+    const free = entries.filter(e => e.state === 'free').length;
     const label = i === 0 ? 'Sot' : WEEKDAYS_SHORT[d.getDay()];
     return `<button class="day${i === dayIdx ? ' on' : ''}" data-i="${i}" aria-pressed="${i === dayIdx}">
-      <span>${label}</span><b>${d.getDate()}</b><small>${!loaded ? '&nbsp;' : free ? `${free} të lira` : times().every(t => slotState(date, t) === 'off') ? 'Pushim' : 'Plot'}</small></button>`;
+      <span>${label}</span><b>${d.getDate()}</b><small>${!loaded ? '&nbsp;' : free ? `${free} të lira` : entries.every(e => e.state === 'off') ? 'Pushim' : 'Plot'}</small></button>`;
   }).join('');
 }
 
@@ -515,11 +520,11 @@ function renderSlots(animate = false) {
     $('#slots').innerHTML = `<h3>&nbsp;</h3><div class="slots">${times().map(() => '<span class="slot skel"></span>').join('')}</div>`;
     return;
   }
+  const entries = dayEntries(date);
   $('#slots').innerHTML = GROUPS.map(([name, from, to]) => {
-    const ts = times().filter(t => t >= from && t < to);
+    const ts = entries.filter(e => e.time >= from && e.time < to);
     if (!ts.length) return '';
-    return `<h3>${name}</h3><div class="slots">${ts.map((t, k) => {
-      const cls = slotState(date, t);
+    return `<h3>${name}</h3><div class="slots">${ts.map(({ time: t, state: cls }, k) => {
       return `<button class="slot ${cls}" style="--i:${k}" data-t="${t}" ${cls === 'free' ? '' : 'disabled'} aria-label="${t} ${labels[cls]}"><b>${t}</b><span>${labels[cls]}</span></button>`;
     }).join('')}</div>`;
   }).join('');
@@ -529,7 +534,7 @@ function nextFree() {
   const ds = days();
   for (let i = 0; i < ds.length; i++) {
     const date = ymd(ds[i]);
-    const time = times().find(t => slotState(date, t) === 'free');
+    const time = dayEntries(date).find(e => e.state === 'free')?.time;
     if (time) return { i, time, label: i === 0 ? 'sot' : i === 1 ? 'nesër' : nice(date).split(',')[0].toLowerCase() };
   }
   return null;
@@ -539,7 +544,7 @@ function renderStatus() {
   const now = new Date();
   const mins = now.getHours() * 60 + now.getMinutes();
   const today = ymd(now);
-  const open = mins >= OPEN && mins < CLOSE && !times().every(t => slotState(today, t) === 'off');
+  const open = mins >= OPEN && mins < CLOSE && !dayEntries(today).every(e => e.state === 'off');
   $('#openState').className = `state ${open ? 'open' : 'closed'}`;
   $('#openState').textContent = open ? 'Hapur tani' : 'Mbyllur tani';
   const next = nextFree();
@@ -723,6 +728,10 @@ $('#form').addEventListener('submit', async e => {
   if (!services.length) return void ($('#formErr').textContent = 'Ju lutem zgjidhni të paktën një shërbim.');
   const date = ymd(days()[dayIdx]);
   const time = selTime;
+  const list = services.map(i => SERVICES[i]);
+  if (!fits(busyOn(date), time, lengthOf(list))) {
+    return void ($('#formErr').textContent = `Shërbimet e zgjedhura zgjasin ${durationOf(list)} min dhe nuk ka kohë të mjaftueshme pas këtij orari. Zgjidhni më pak shërbime ose një orar tjetër.`);
+  }
   const btn = e.submitter || $('#form button[type=submit]');
   btn.disabled = true;
   try {
@@ -780,12 +789,12 @@ $('#list').addEventListener('click', async e => {
   if (!b) return;
   const booking = bookings.find(x => x.id === b.dataset.id);
   const approving = b.dataset.act === 'approved';
-  const wa = approving && booking ? window.open('', '_blank') : null;
+  const wa = booking ? window.open('', '_blank') : null;
   b.disabled = true;
   try {
     const { status, data } = await api('/api/admin', { method: 'POST', body: JSON.stringify({ id: b.dataset.id, status: b.dataset.act }) });
     if (status !== 200) { wa?.close(); b.disabled = false; return networkError(); }
-    if (wa) wa.location.href = waLink(booking);
+    if (wa) wa.location.href = approving ? waLink(booking) : waDeclineLink(booking);
     toast(`${approving ? 'U aprovua.' : 'Orari u lirua.'}${data.sms ? ' SMS u dërgua.' : ''}`);
     loadAdmin();
   } catch (err) {
